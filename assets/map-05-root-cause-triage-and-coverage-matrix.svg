@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="5-Minute QA Root-Cause Triage Workflow and 20 Automated Observability Tests Coverage Map">
+  <defs>
+    <linearGradient id="trBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="trArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="580" rx="18" fill="url(#trBg)"/>
+  <rect x="14" y="14" width="1172" height="552" rx="14" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="40" y="54" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">5-MINUTE QA ROOT-CAUSE TRIAGE &amp; 20-TEST COVERAGE MATRIX</text>
+  <text x="40" y="77" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#94a3b8">Quy trình điều tra lỗi 5 bước không cần hỏi "máy anh chạy bình thường" + Bản đồ phủ 20 bài kiểm thử tự động (OBS-01..OBS-20)</text>
+
+  <!-- Top: 5-Step Triage Pipeline -->
+  <rect x="36" y="100" width="1128" height="128" rx="12" fill="#0b1222" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="36" y="100" width="1128" height="32" rx="12" fill="#1e293b"/>
+  <text x="54" y="121" font-family="ui-sans-serif, sans-serif" font-size="12.5" font-weight="800" fill="#38bdf8">1. QUY TRÌNH ROOT-CAUSE TRIAGE 5 PHÚT CHO QA ENGINEER</text>
+
+  <rect x="52" y="146" width="194" height="68" rx="8" fill="#172554" stroke="#60a5fa"/>
+  <text x="149" y="167" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="800" fill="#93c5fd">B1: Chụp X-Trace-Id</text>
+  <text x="149" y="185" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#e2e8f0">Lấy từ Response Header</text>
+  <text x="149" y="201" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#94a3b8">hoặc UI Error Banner</text>
+
+  <rect x="278" y="146" width="194" height="68" rx="8" fill="#0f2933" stroke="#14b8a6"/>
+  <text x="375" y="167" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="800" fill="#5eead4">B2: Mở Trace Waterfall</text>
+  <text x="375" y="185" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#e2e8f0">Tìm dịch vụ lỗi / chậm</text>
+  <text x="375" y="201" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#94a3b8">Kiểm tra Orphan Spans</text>
+
+  <rect x="504" y="146" width="194" height="68" rx="8" fill="#2e1065" stroke="#a855f7"/>
+  <text x="601" y="167" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="800" fill="#e9d5ff">B3: Lọc JSON Logs</text>
+  <text x="601" y="185" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#e2e8f0">Truy vấn theo trace_id</text>
+  <text x="601" y="201" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#94a3b8">Đọc error_code &amp; duration</text>
+
+  <rect x="730" y="146" width="194" height="68" rx="8" fill="#3b1d07" stroke="#f59e0b"/>
+  <text x="827" y="167" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="800" fill="#fde68a">B4: Soi Metrics &amp; Oracle</text>
+  <text x="827" y="185" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#e2e8f0">Kiểm tra Wallet Ledger</text>
+  <text x="827" y="201" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#94a3b8">Lỗi đơn lẻ hay bùng phát?</text>
+
+  <rect x="956" y="146" width="192" height="68" rx="8" fill="#064e3b" stroke="#10b981"/>
+  <text x="1052" y="167" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="800" fill="#a7f3d0">B5: Gửi Bug Evidence</text>
+  <text x="1052" y="185" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#e2e8f0">Đính trace + redacted log</text>
+  <text x="1052" y="201" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#6ee7b7">Dev fix trong 15 phút ✓</text>
+
+  <line x1="246" y1="180" x2="276" y2="180" stroke="#38bdf8" stroke-width="2" marker-end="url(#trArr)"/>
+  <line x1="472" y1="180" x2="502" y2="180" stroke="#38bdf8" stroke-width="2" marker-end="url(#trArr)"/>
+  <line x1="698" y1="180" x2="728" y2="180" stroke="#38bdf8" stroke-width="2" marker-end="url(#trArr)"/>
+  <line x1="924" y1="180" x2="954" y2="180" stroke="#38bdf8" stroke-width="2" marker-end="url(#trArr)"/>
+
+  <!-- Bottom: 20 Automated Tests Matrix -->
+  <text x="40" y="256" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="800" fill="#34d399">2. NHÓM A — LIVE 4-MICROSERVICE FAULT-INJECTION &amp; TELEMETRY TESTS (OBS-01 .. OBS-10)</text>
+
+  <g font-family="ui-sans-serif, sans-serif">
+    <!-- Row A1: 5 cards -->
+    <rect x="40" y="268" width="218" height="60" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="52" y="288" font-size="11" font-weight="800" fill="#6ee7b7">OBS-01 (P0)</text>
+    <text x="52" y="305" font-size="10" fill="#ecfdf5">Healthy 4-Service Trace</text>
+    <text x="52" y="320" font-size="9.5" fill="#a7f3d0">1 traceId • 4 spans • Ledger=1 ✓</text>
+
+    <rect x="268" y="268" width="218" height="60" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="280" y="288" font-size="11" font-weight="800" fill="#6ee7b7">OBS-02 &amp; OBS-03 (P0)</text>
+    <text x="280" y="305" font-size="10" fill="#ecfdf5">Client traceparent Valid/Bad</text>
+    <text x="280" y="320" font-size="9.5" fill="#a7f3d0">Inherit valid • Regen malformed ✓</text>
+
+    <rect x="496" y="268" width="218" height="60" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="508" y="288" font-size="11" font-weight="800" fill="#6ee7b7">OBS-04 (P0 Fault)</text>
+    <text x="508" y="305" font-size="10" fill="#ecfdf5">Broken Trace Propagation</text>
+    <text x="508" y="320" font-size="9.5" fill="#a7f3d0">Detect split traceId on Wallet ✓</text>
+
+    <rect x="724" y="268" width="218" height="60" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="736" y="288" font-size="11" font-weight="800" fill="#6ee7b7">OBS-05 (P0 Fault)</text>
+    <text x="736" y="305" font-size="10" fill="#ecfdf5">Inventory N+1 Bottleneck</text>
+    <text x="736" y="320" font-size="9.5" fill="#a7f3d0">Pinpoint Critical Path &gt; 70% ✓</text>
+
+    <rect x="952" y="268" width="212" height="60" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="964" y="288" font-size="11" font-weight="800" fill="#6ee7b7">OBS-06 (P0 Fault)</text>
+    <text x="964" y="305" font-size="10" fill="#ecfdf5">504 Timeout + Idem Retry</text>
+    <text x="964" y="320" font-size="9.5" fill="#a7f3d0">X-Trace-Id + 1 Ledger Debit ✓</text>
+
+    <!-- Row A2: 4 cards covering OBS-07..10 -->
+    <rect x="40" y="338" width="274" height="60" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="52" y="358" font-size="11" font-weight="800" fill="#6ee7b7">OBS-07 (P0 Negative)</text>
+    <text x="52" y="375" font-size="10" fill="#ecfdf5">Fault: pii_log_leak Mode</text>
+    <text x="52" y="390" font-size="9.5" fill="#a7f3d0">Catches JWT, Card PAN &amp; Password ✓</text>
+
+    <rect x="324" y="338" width="274" height="60" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="336" y="358" font-size="11" font-weight="800" fill="#6ee7b7">OBS-08 (P0 Positive)</text>
+    <text x="336" y="375" font-size="10" fill="#ecfdf5">Hardened PII Redaction</text>
+    <text x="336" y="390" font-size="9.5" fill="#a7f3d0">100% &lt;REDACTED&gt; • 0 violations ✓</text>
+
+    <rect x="608" y="338" width="274" height="60" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="620" y="358" font-size="11" font-weight="800" fill="#6ee7b7">OBS-09 (P0 Concurrency)</text>
+    <text x="620" y="375" font-size="10" fill="#ecfdf5">5 Concurrent User Traces</text>
+    <text x="620" y="390" font-size="9.5" fill="#a7f3d0">5 Isolated Traces • 0 Cross-Leak ✓</text>
+
+    <rect x="892" y="338" width="272" height="60" rx="8" fill="#064e3b" stroke="#10b981"/>
+    <text x="904" y="358" font-size="11" font-weight="800" fill="#6ee7b7">OBS-10 (P1 Metrics Math)</text>
+    <text x="904" y="375" font-size="10" fill="#ecfdf5">Average Lie vs p95/p99 Tail</text>
+    <text x="904" y="390" font-size="9.5" fill="#a7f3d0">Avg=22ms ok • p99=250ms breach ✓</text>
+  </g>
+
+  <text x="40" y="428" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="800" fill="#60a5fa">3. NHÓM B — DUAL-PROOF OBSERVABILITY AUDITORS, ERROR BUDGET &amp; TRIAGE BUNDLE (OBS-11 .. OBS-20)</text>
+
+  <g font-family="ui-sans-serif, sans-serif">
+    <rect x="40" y="440" width="218" height="98" rx="8" fill="#172554" stroke="#3b82f6"/>
+    <text x="52" y="462" font-size="11" font-weight="800" fill="#93c5fd">OBS-11 &amp; OBS-12</text>
+    <text x="52" y="482" font-size="10.5" fill="#eff6ff">Trace Integrity Gate</text>
+    <text x="52" y="501" font-size="9.5" fill="#bfdbfe">Orphan/Dup Root Fail</text>
+    <text x="52" y="518" font-size="9.5" fill="#bfdbfe">vs Clean Trace Tree Pass ✓</text>
+
+    <rect x="268" y="440" width="218" height="98" rx="8" fill="#172554" stroke="#3b82f6"/>
+    <text x="280" y="462" font-size="11" font-weight="800" fill="#93c5fd">OBS-13 &amp; OBS-14</text>
+    <text x="280" y="482" font-size="10.5" fill="#eff6ff">Structured Log Gate</text>
+    <text x="280" y="501" font-size="9.5" fill="#bfdbfe">Missing Schema/Secrets</text>
+    <text x="280" y="518" font-size="9.5" fill="#bfdbfe">vs Clean JSON Logs Pass ✓</text>
+
+    <rect x="496" y="440" width="218" height="98" rx="8" fill="#172554" stroke="#3b82f6"/>
+    <text x="508" y="462" font-size="11" font-weight="800" fill="#93c5fd">OBS-15 &amp; OBS-16</text>
+    <text x="508" y="482" font-size="10.5" fill="#eff6ff">Cardinality &amp; SLO Gate</text>
+    <text x="508" y="501" font-size="9.5" fill="#bfdbfe">user_id Label Explode</text>
+    <text x="508" y="518" font-size="9.5" fill="#bfdbfe">vs Real slo-policy.json ✓</text>
+
+    <rect x="724" y="440" width="218" height="98" rx="8" fill="#172554" stroke="#3b82f6"/>
+    <text x="736" y="462" font-size="11" font-weight="800" fill="#93c5fd">OBS-17 &amp; OBS-18</text>
+    <text x="736" y="482" font-size="10.5" fill="#eff6ff">OTel Config Gate</text>
+    <text x="736" y="501" font-size="9.5" fill="#bfdbfe">Sampling=0 / Raw Token</text>
+    <text x="736" y="518" font-size="9.5" fill="#bfdbfe">vs Real otel-collector ✓</text>
+
+    <rect x="952" y="440" width="212" height="98" rx="8" fill="#172554" stroke="#3b82f6"/>
+    <text x="964" y="462" font-size="11" font-weight="800" fill="#93c5fd">OBS-19 &amp; OBS-20</text>
+    <text x="964" y="482" font-size="10.5" fill="#eff6ff">Burn Rate &amp; Bundle</text>
+    <text x="964" y="501" font-size="9.5" fill="#bfdbfe">Fast Burn &gt;14.4x Proof</text>
+    <text x="964" y="518" font-size="9.5" fill="#bfdbfe">Triage JSON + 6 Assets ✓</text>
+  </g>
+</svg>

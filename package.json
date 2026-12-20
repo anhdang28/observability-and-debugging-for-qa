@@ -1,0 +1,26 @@
+{
+  "name": "observability-and-debugging-for-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Observability, Distributed Tracing (W3C traceparent / OpenTelemetry), Structured Logging, RED Metrics & Root-Cause Debugging Handbook + Runnable 4-Microservice Fault-Injection Lab on MiniShop <-> Wallet ABC using Node.js built-in standard library (zero external dependencies).",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "verify": "node scripts/validate-repo.mjs",
+    "test:lab": "node --test lab/tests/*.test.mjs",
+    "test": "npm run verify && npm run test:lab"
+  },
+  "keywords": [
+    "observability",
+    "opentelemetry",
+    "distributed-tracing",
+    "traceparent",
+    "structured-logging",
+    "slo",
+    "debugging",
+    "qa"
+  ],
+  "license": "MIT"
+}

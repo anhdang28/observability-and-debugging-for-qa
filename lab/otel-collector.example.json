@@ -1,0 +1,25 @@
+{
+  "serviceName": "minishop-checkout-platform",
+  "environment": "staging",
+  "samplingRate": 1.0,
+  "tailSampling": {
+    "enabled": true,
+    "keepErrorTraces": true,
+    "slowTraceThresholdMs": 120
+  },
+  "processors": {
+    "piiRedaction": {
+      "enabled": true,
+      "redactFields": ["authorization", "password", "card_number", "token", "otp", "api_key"]
+    },
+    "batch": {
+      "maxBatchSize": 256,
+      "timeoutMs": 1000
+    }
+  },
+  "exporter": {
+    "protocol": "otlp-http",
+    "endpoint": "https://otel-collector.minishop.test:4318",
+    "apiKey": "${OTEL_EXPORTER_API_KEY}"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "service": "minishop-checkout",
+  "windowDays": 30,
+  "availabilitySlo": 0.999,
+  "maxErrorRate": 0.001,
+  "maxP95Ms": 120,
+  "maxP99Ms": 200,
+  "forbiddenMetricLabels": ["user_id", "order_id", "trace_id", "request_id", "email", "session_id"],
+  "burnRateAlerts": {
+    "fastBurnPageThreshold": 14.4,
+    "slowBurnTicketThreshold": 2.0
+  }
+}

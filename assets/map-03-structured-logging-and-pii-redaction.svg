@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Unstructured Leaky Logs vs Hardened Structured JSON Logging with PII Redaction">
+  <defs>
+    <linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="560" rx="18" fill="url(#lgBg)"/>
+  <rect x="14" y="14" width="1172" height="532" rx="14" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="40" y="54" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">STRUCTURED JSON LOGGING &amp; PII/SECRET REDACTION GATE</text>
+  <text x="40" y="77" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#94a3b8">So sánh trực tiếp chế độ Faulty (OBS-07 pii_log_leak) vs Hardened (OBS-08) trên luồng thanh toán MiniShop ↔ Wallet ABC</text>
+
+  <!-- Left: Bad Unstructured / Leaky Log -->
+  <rect x="36" y="102" width="546" height="330" rx="14" fill="#0b1222" stroke="#ef4444" stroke-width="2"/>
+  <rect x="36" y="102" width="546" height="36" rx="14" fill="#7f1d1d"/>
+  <text x="54" y="125" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="800" fill="#fee2e2">ANTI-PATTERN: RAW / LEAKY LOG (OBS-07 BẮT LỖI)</text>
+
+  <rect x="54" y="152" width="510" height="148" rx="10" fill="#18181b" stroke="#7f1d1d"/>
+  <text x="68" y="176" font-family="ui-monospace, monospace" font-size="10.5" fill="#fca5a5">ERROR Payment failed for user buyer@minishop.test</text>
+  <text x="68" y="198" font-family="ui-monospace, monospace" font-size="10.5" fill="#fca5a5">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.raw.sig</text>
+  <text x="68" y="220" font-family="ui-monospace, monospace" font-size="10.5" fill="#fca5a5">cardNumber=4111-1111-1111-4242 password=DemoPass!99</text>
+  <text x="68" y="242" font-family="ui-monospace, monospace" font-size="10.5" fill="#fca5a5">Error: wallet timeout at order-service.js:142</text>
+  <text x="68" y="264" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">... (Không có trace_id, span_id, idempotency_key!)</text>
+  <text x="68" y="286" font-family="ui-monospace, monospace" font-size="10.5" fill="#f87171">→ Không lọc được bằng jq/Loki • Vi phạm bảo mật PII!</text>
+
+  <text x="54" y="326" font-family="ui-sans-serif, sans-serif" font-size="11.5" font-weight="700" fill="#fca5a5">auditStructuredLogs() phát hiện 4 vi phạm nghiêm trọng:</text>
+  <text x="54" y="348" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#fecaca">✗ LOG_MISSING_TRACE_ID (Không nối được với Trace Waterfall)</text>
+  <text x="54" y="368" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#fecaca">✗ LOG_SECRET_JWT_LEAK (Lộ Bearer Token thô ra log tập trung)</text>
+  <text x="54" y="388" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#fecaca">✗ LOG_PII_CARD_PAN_LEAK (Lộ 16 chữ số thẻ thanh toán)</text>
+  <text x="54" y="408" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#fecaca">✗ LOG_SECRET_PASSWORD_LEAK (Lộ mật khẩu người dùng)</text>
+
+  <!-- Right: Hardened Structured JSON Log -->
+  <rect x="618" y="102" width="546" height="330" rx="14" fill="#0b1222" stroke="#10b981" stroke-width="2"/>
+  <rect x="618" y="102" width="546" height="36" rx="14" fill="#065f46"/>
+  <text x="636" y="125" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="800" fill="#d1fae5">CHUẨN QA: STRUCTURED JSON + &lt;REDACTED&gt; (OBS-08)</text>
+
+  <rect x="636" y="152" width="510" height="214" rx="10" fill="#0f172a" stroke="#10b981"/>
+  <text x="650" y="174" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">{</text>
+  <text x="664" y="192" font-family="ui-monospace, monospace" font-size="10.5" fill="#38bdf8">"timestamp": "2026-12-20T15:30:01.142Z",</text>
+  <text x="664" y="210" font-family="ui-monospace, monospace" font-size="10.5" fill="#34d399">"level": "ERROR",  "service": "order-service",</text>
+  <text x="664" y="228" font-family="ui-monospace, monospace" font-size="10.5" fill="#fbbf24">"trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",</text>
+  <text x="664" y="246" font-family="ui-monospace, monospace" font-size="10.5" fill="#c084fc">"span_id": "00f067aa0ba902b7",</text>
+  <text x="664" y="264" font-family="ui-monospace, monospace" font-size="10.5" fill="#e2e8f0">"idempotency_key": "idem-ord-1001", "duration_ms": 148,</text>
+  <text x="664" y="282" font-family="ui-monospace, monospace" font-size="10.5" fill="#e2e8f0">"error_code": "WALLET_GATEWAY_TIMEOUT",</text>
+  <text x="664" y="300" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">"authorization": "Bearer &lt;REDACTED&gt;",</text>
+  <text x="664" y="318" font-family="ui-monospace, monospace" font-size="10.5" fill="#6ee7b7">"card_number": "&lt;REDACTED&gt;", "password": "&lt;REDACTED&gt;"</text>
+  <text x="650" y="336" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">}</text>
+  <text x="650" y="356" font-family="ui-sans-serif, sans-serif" font-size="10.5" font-weight="700" fill="#34d399">✓ Máy đọc 100% • 1 lệnh jq truy vết cả 4 services trong 2 giây</text>
+
+  <text x="636" y="392" font-family="ui-sans-serif, sans-serif" font-size="11.5" font-weight="700" fill="#a7f3d0">Lợi ích trực tiếp cho QA &amp; Bảo mật:</text>
+  <text x="636" y="412" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#d1fae5">✓ Khớp trace_id + idempotency_key • 0 rò rỉ dữ liệu nhạy cảm</text>
+
+  <!-- Bottom Strip: Instant jq CLI Triage Examples -->
+  <rect x="36" y="452" width="1128" height="74" rx="12" fill="#0b1222" stroke="#38bdf8"/>
+  <text x="54" y="476" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="800" fill="#38bdf8">TRUY VẤN NHANH BẰNG jq TỪ TERMINAL (DÙNG HẰNG NGÀY KHI DEBUG):</text>
+  <text x="54" y="498" font-family="ui-monospace, monospace" font-size="11" fill="#e2e8f0">1) Lọc cả 4 services theo 1 trace:   cat logs.jsonl | jq -c 'select(.trace_id=="4bf92f35...") | {ts:.timestamp,svc:.service,ms:.duration_ms,err:.error_code}'</text>
+  <text x="54" y="516" font-family="ui-monospace, monospace" font-size="11" fill="#fde68a">2) Bắt nhanh mọi yêu cầu chậm &gt; 100ms:  cat logs.jsonl | jq -c 'select(.duration_ms &gt; 100 or .level=="ERROR")'</text>
+</svg>

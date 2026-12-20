@@ -1,0 +1,55 @@
+name: Verify Repository & Observability Debugging Lab
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Repo Validator & 20 Observability Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run repository validator and observability lab tests
+        id: run_tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm test | tee observability-test.log
+
+      - name: Publish Step Summary
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "## Observability & Debugging CI Gate"
+            echo ""
+            echo "| Check | Command | Outcome |"
+            echo "| :--- | :--- | :--- |"
+            echo "| Repo Validator & 20 Observability Tests | \`npm test\` | \`${{ steps.run_tests.outcome }}\` |"
+            echo ""
+            echo "### Console Output"
+            echo '```text'
+            if [ -f observability-test.log ]; then
+              cat observability-test.log
+            else
+              echo "No log output captured."
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
